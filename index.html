@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أذكار</title>
+<meta name="description" content="ذكر كل ساعة ودعاء معه، وخواتيم سورة البقرة والإخلاص.">
+<meta name="theme-color" content="#0b6b4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أذكار">
+<style>
+  :root{
+    --bg:#f6f1e6; --card:#fffdf8; --ink:#1c2a25; --muted:#6b7d75;
+    --green:#0b6b4f; --green-2:#0f8a66; --line:#e4ddcd; --gold:#b98a2e;
+    --shadow:0 6px 24px rgba(27,42,37,.07);
+    --font:"Amiri","Scheherazade New","Noto Naskh Arabic","Traditional Arabic","Geeza Pro","Times New Roman",serif;
+    --ui:"Segoe UI","Noto Sans Arabic",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#101a16; --card:#16241f; --ink:#eef3ee; --muted:#9fb2a8; --line:#25362f; --shadow:0 6px 24px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--ui);
+    line-height:1.6; padding:calc(14px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:520px;margin:0 auto}
+  header{text-align:center;margin:6px 0 14px}
+  h1{font-family:var(--font);font-size:clamp(26px,8vw,34px);margin:0;color:var(--green);letter-spacing:.5px}
+  @media (prefers-color-scheme: dark){ h1{color:#5fd3a6} }
+  .sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .tabs{display:flex;gap:8px;background:var(--card);border:1px solid var(--line);padding:5px;border-radius:14px;margin-bottom:14px}
+  .tab{flex:1;border:0;background:transparent;color:var(--muted);font-family:var(--ui);font-size:14px;padding:9px 6px;border-radius:10px;cursor:pointer;transition:.2s}
+  .tab.active{background:var(--green);color:#fff;font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;box-shadow:var(--shadow);margin-bottom:14px}
+  .pill{display:inline-block;background:rgba(11,107,79,.1);color:var(--green);font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
+  @media (prefers-color-scheme: dark){ .pill{background:rgba(95,211,166,.14);color:#5fd3a6} }
+  .pill.soft{background:rgba(185,138,46,.13);color:var(--gold)}
+  .dhikr-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .next{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .dhikr-text{
+    font-family:var(--font);font-size:clamp(23px,6.6vw,29px);line-height:2;text-align:center;
+    margin:6px 0 4px;font-weight:700;
+  }
+  .hint{text-align:center;color:var(--muted);font-size:12.5px;margin:0 0 14px}
+  .tap{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    width:100%;min-height:150px;border:0;border-radius:22px;cursor:pointer;
+    background:linear-gradient(160deg,var(--green-2),var(--green));color:#fff;
+    box-shadow:0 10px 24px rgba(11,107,79,.28);transition:transform .08s ease,filter .12s ease;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .tap:active{transform:scale(.985);filter:brightness(1.06)}
+  .count{font-family:var(--ui);font-size:46px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+  .tap-label{font-size:13px;opacity:.85}
+  .row{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}
+  .ghost{background:transparent;border:1px solid var(--line);color:var(--muted);font-family:var(--ui);
+    font-size:13px;padding:8px 14px;border-radius:12px;cursor:pointer}
+  .ghost:active{background:rgba(0,0,0,.04)}
+  .ghost.done{border-color:var(--green);color:var(--green);font-weight:600}
+  .muted{color:var(--muted);font-size:12.5px}
+  .dua-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .dua-text{font-family:var(--font);font-size:clamp(18px,4.9vw,21px);line-height:2.05;margin:0;text-align:right}
+  h2{font-family:var(--font);font-size:21px;margin:0 0 10px;color:var(--green)}
+  @media (prefers-color-scheme: dark){ h2{color:#5fd3a6} }
+  .ayah{font-family:var(--font);font-size:clamp(18px,4.8vw,21px);line-height:2.15;margin:0 0 12px;text-align:justify}
+  .ayah.basmala{text-align:center;color:var(--muted);font-size:17px}
+  .small-tap{min-height:96px;margin:6px 0 10px}
+  .small-tap .count{font-size:34px}
+  .foot{color:var(--muted);font-size:12px;text-align:center;margin:6px 0 0;line-height:1.7}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>أذكار</h1>
+    <p class="sub">ذكر جديد كل ساعة، ومعه دعاء من القرآن</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" id="tab-dhikr" role="tab">الذكر</button>
+    <button class="tab" id="tab-night" role="tab">خواتيم البقرة والإخلاص</button>
+  </nav>
+
+  <section id="view-dhikr">
+    <div class="card">
+      <div class="dhikr-head">
+        <span class="pill" id="dhikr-name">—</span>
+        <span class="next" id="next">—</span>
+      </div>
+      <p class="dhikr-text" id="dhikr-text">—</p>
+      <p class="hint" id="dhikr-hint"></p>
+      <button class="tap" id="tap" aria-label="اضغط للتسبيح">
+        <span class="count" id="count">٠</span>
+        <span class="tap-label">اضغط</span>
+      </button>
+      <div class="row">
+        <button class="ghost" id="reset">تصفير العداد</button>
+        <span class="muted" id="saved">العداد محفوظ</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dua-head">
+        <span class="pill soft">دعاء</span>
+        <span class="muted" id="dua-ref"></span>
+      </div>
+      <p class="dua-text" id="dua-text">—</p>
+    </div>
+  </section>
+
+  <section id="view-night" hidden>
+    <div class="card">
+      <h2>خواتيم سورة البقرة</h2>
+      <p class="ayah" id="bq285"></p>
+      <p class="ayah" id="bq286"></p>
+      <button class="ghost" id="bq-done">تم القراءة النهاردة</button>
+    </div>
+
+    <div class="card">
+      <h2>سورة الإخلاص <span class="muted">ثلاث مرات</span></h2>
+      <p class="ayah basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      <p class="ayah" id="ikhlas"></p>
+      <button class="tap small-tap" id="ikh-tap" aria-label="اضغط بعد كل مرة">
+        <span class="count" id="ikh-count">٠</span>
+        <span class="tap-label">اضغط بعد كل مرة</span>
+      </button>
+      <button class="ghost" id="ikh-reset">تصفير</button>
+    </div>
+
+    <p class="foot">العداد بيتصفّر لوحده كل يوم جديد.</p>
+  </section>
+
+  <p class="foot">بيشتغل من غير إنترنت بعد أول فتحة. تقدر تضيفه للشاشة الرئيسية من قائمة المتصفح.</p>
+</div>
+
+<script>
+const ADHKAR = [{"id": "istighfar", "name": "استغفار", "text": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ", "hint": "قولها مية مرة في اليوم", "dua": "قَالَا رَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَٰسِرِينَ", "ref": "الأعراف ٢٣"}, {"id": "tasbih", "name": "تسبيح", "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ", "hint": "كلمتان خفيفتان على اللسان", "dua": "وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَٰضِبًۭا فَظَنَّ أَن لَّن نَّقْدِرَ عَلَيْهِ فَنَادَىٰ فِى ٱلظُّلُمَٰتِ أَن لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ", "ref": "الأنبياء ٨٧"}, {"id": "tahlil", "name": "تهليل", "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", "hint": "أفضل الذكر: لا إله إلا الله", "dua": "وَمِنْهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ", "ref": "البقرة ٢٠١"}, {"id": "takbir", "name": "تكبير", "text": "اللَّهُ أَكْبَرُ", "hint": "الله أكبر كبيرًا", "dua": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ ٱلْوَهَّابُ", "ref": "آل عمران ٨"}, {"id": "salawat", "name": "صلاة على النبي ﷺ", "text": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ", "hint": "أولى الناس به أكثرهم صلاة عليه", "dua": "وَٱلَّذِينَ جَآءُو مِنۢ بَعْدِهِمْ يَقُولُونَ رَبَّنَا ٱغْفِرْ لَنَا وَلِإِخْوَٰنِنَا ٱلَّذِينَ سَبَقُونَا بِٱلْإِيمَٰنِ وَلَا تَجْعَلْ فِى قُلُوبِنَا غِلًّۭا لِّلَّذِينَ ءَامَنُوا۟ رَبَّنَآ إِنَّكَ رَءُوفٌۭ رَّحِيمٌ", "ref": "الحشر ١٠"}, {"id": "hawqala", "name": "حوقلة", "text": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "hint": "كنز من كنوز الجنة", "dua": "لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا ٱكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًۭا كَمَا حَمَلْتَهُۥ عَلَى ٱلَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِۦ ۖ وَٱعْفُ عَنَّا وَٱغْفِرْ لَنَا وَٱرْحَمْنَآ ۚ أَنتَ مَوْلَىٰنَا فَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَٰفِرِينَ", "ref": "البقرة ٢٨٦"}, {"id": "baqiyat", "name": "الباقيات الصالحات", "text": "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ", "hint": "أحب الكلام إلى الله", "dua": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعْيُنٍۢ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا", "ref": "الفرقان ٧٤"}];
+const BAQARAH = {a285: "ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيْهِ مِن رَّبِّهِۦ وَٱلْمُؤْمِنُونَ ۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيْنَ أَحَدٍۢ مِّن رُّسُلِهِۦ ۚ وَقَالُوا۟ سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ ٱلْمَصِيرُ", a286: "لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا ٱكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًۭا كَمَا حَمَلْتَهُۥ عَلَى ٱلَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِۦ ۖ وَٱعْفُ عَنَّا وَٱغْفِرْ لَنَا وَٱرْحَمْنَآ ۚ أَنتَ مَوْلَىٰنَا فَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَٰفِرِينَ"};
+const IKHLAS = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ";
+const HOUR = 3600000;
+
+const KEY_COUNTS = "adhkar.v1.counts";
+const KEY_NIGHT = "adhkar.v1.night";
+
+const AR = "٠١٢٣٤٥٦٧٨٩";
+const ar = n => String(n).replace(/\d/g, d => AR[+d]);
+
+function load(key, fallback){
+  try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; }
+  catch(e){ return fallback; }
+}
+function save(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+
+function today(){ const d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+
+let counts = load(KEY_COUNTS, {});
+let night = load(KEY_NIGHT, {});
+if(night.date !== today()){ night = {date: today(), ikhlas: 0, baqarah: false}; save(KEY_NIGHT, night); }
+
+const el = id => document.getElementById(id);
+let current = -1;
+
+function indexNow(){ return Math.floor(Date.now() / HOUR) % ADHKAR.length; }
+
+function renderDhikr(){
+  const i = indexNow();
+  current = i;
+  const d = ADHKAR[i];
+  el("dhikr-name").textContent = d.name;
+  el("dhikr-text").textContent = d.text;
+  el("dhikr-hint").textContent = d.hint || "";
+  el("dua-text").textContent = d.dua;
+  el("dua-ref").textContent = d.ref;
+  el("count").textContent = ar(counts[d.id] || 0);
+  tick();
+}
+
+function tick(){
+  const now = Date.now();
+  const left = HOUR - (now % HOUR);
+  const m = Math.ceil(left / 60000);
+  el("next").textContent = m <= 1 ? "الذكر الجديد دلوقتي" : "الذكر الجاي بعد " + ar(m) + " دقيقة";
+  if(indexNow() !== current) renderDhikr();
+}
+
+el("tap").addEventListener("click", () => {
+  const d = ADHKAR[current];
+  counts[d.id] = (counts[d.id] || 0) + 1;
+  save(KEY_COUNTS, counts);
+  el("count").textContent = ar(counts[d.id]);
+  if(navigator.vibrate) navigator.vibrate(8);
+});
+
+el("reset").addEventListener("click", () => {
+  const d = ADHKAR[current];
+  counts[d.id] = 0;
+  save(KEY_COUNTS, counts);
+  el("count").textContent = ar(0);
+});
+
+function renderNight(){
+  el("ikh-count").textContent = ar(night.ikhlas || 0);
+  const b = el("bq-done");
+  b.textContent = night.baqarah ? "تم القراءة النهاردة ✓" : "تم القراءة النهاردة";
+  b.classList.toggle("done", !!night.baqarah);
+}
+el("ikh-tap").addEventListener("click", () => {
+  night.ikhlas = Math.min((night.ikhlas || 0) + 1, 3);
+  save(KEY_NIGHT, night);
+  renderNight();
+  if(navigator.vibrate) navigator.vibrate(8);
+});
+el("ikh-reset").addEventListener("click", () => { night.ikhlas = 0; save(KEY_NIGHT, night); renderNight(); });
+el("bq-done").addEventListener("click", () => { night.baqarah = !night.baqarah; save(KEY_NIGHT, night); renderNight(); });
+
+el("tab-dhikr").addEventListener("click", () => setView("dhikr"));
+el("tab-night").addEventListener("click", () => setView("night"));
+function setView(v){
+  const dhikr = v === "dhikr";
+  el("view-dhikr").hidden = !dhikr;
+  el("view-night").hidden = dhikr;
+  el("tab-dhikr").classList.toggle("active", dhikr);
+  el("tab-night").classList.toggle("active", !dhikr);
+}
+
+el("bq285").textContent = BAQARAH.a285;
+el("bq286").textContent = BAQARAH.a286;
+el("ikhlas").textContent = IKHLAS;
+renderDhikr();
+renderNight();
+setInterval(tick, 1000);
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
