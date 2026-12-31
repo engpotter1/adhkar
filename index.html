@@ -55,7 +55,7 @@
     touch-action:manipulation;user-select:none;-webkit-user-select:none;
   }
   .tap:active{transform:scale(.985);filter:brightness(1.06)}
-  .count{font-family:var(--ui);font-size:46px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+  .count{font-family:var(--ui);font-size:52px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
   .tap-label{font-size:13px;opacity:.85}
   .row{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}
   .ghost{background:transparent;border:1px solid var(--line);color:var(--muted);font-family:var(--ui);
@@ -177,7 +177,7 @@ function renderDhikr(){
   el("dhikr-hint").textContent = d.hint || "";
   el("dua-text").textContent = d.dua;
   el("dua-ref").textContent = d.ref;
-  el("count").textContent = ar(counts[d.id] || 0);
+  el("count").textContent = String(counts[d.id] || 0);
   tick();
 }
 
@@ -193,7 +193,7 @@ el("tap").addEventListener("click", () => {
   const d = ADHKAR[current];
   counts[d.id] = (counts[d.id] || 0) + 1;
   save(KEY_COUNTS, counts);
-  el("count").textContent = ar(counts[d.id]);
+  el("count").textContent = String(counts[d.id]);
   if(navigator.vibrate) navigator.vibrate(8);
 });
 
@@ -201,11 +201,11 @@ el("reset").addEventListener("click", () => {
   const d = ADHKAR[current];
   counts[d.id] = 0;
   save(KEY_COUNTS, counts);
-  el("count").textContent = ar(0);
+  el("count").textContent = "0";
 });
 
 function renderNight(){
-  el("ikh-count").textContent = ar(night.ikhlas || 0);
+  el("ikh-count").textContent = String(night.ikhlas || 0);
   const b = el("bq-done");
   b.textContent = night.baqarah ? "تم القراءة النهاردة ✓" : "تم القراءة النهاردة";
   b.classList.toggle("done", !!night.baqarah);
